@@ -20,8 +20,8 @@ guide is in the **How to use** tab on the right edge of the page.
 
 1. **Record your takes:** one instrument or vocal per recording, same tempo
    (a click helps), all starting from the same moment, with about a second
-   of silence at the start. Tune guitars first. On iPad, record in Voice
-   Memos or GarageBand and save the files to the Files app.
+   of silence at the start. Tune guitars first. See **Recording in
+   GarageBand** below for the easiest way on iPad.
 2. **Add your layers** (section 1), or *Load demo takes* to try it. Check each
    layer's type. One layer is the timing master (its tempo sets the beat
    grid). It starts as the first one added; tap *make timing master* on your
@@ -166,6 +166,24 @@ python polish.py \
 Compare `output/raw_mix.wav` with `output/song_mix.wav`. The demo takes are
 crude synth stand-ins: they show what the processing does, not how a real
 guitar or voice will sound. Use real recordings to judge quality.
+
+## Recording in GarageBand (iPad, iPhone or Mac)
+
+DamoDemo doesn't record yet, so record in GarageBand and bring the files in:
+
+1. Record every part in **one GarageBand song**: metronome on, headphones
+   on for overdubs, about a second of silence before the first note.
+2. For each part: **mute the other tracks** (and turn off effects on this
+   one), then **My Songs → select the song → Share → Song → Uncompressed
+   (WAV) → Share → Save to Files**. Name the file after the part (`guitar`,
+   `vocal`, ...). On a Mac: *Share → Export Song to Disk → WAVE*.
+3. In DamoDemo, **+ Add audio files** and select all the exports.
+
+Every export starts at bar 1, so the layers line up automatically, and the
+metronome is never in the export. Accepted formats: WAV (8–32-bit, float),
+AIFF/AIFC, MP3, M4A/AAC, plus anything else the browser can decode. AIFF is
+read by DamoDemo itself where the browser can't (Chrome, Edge). A `.band`
+project file can't be opened; export it as above.
 
 ## Use your own recordings
 

@@ -1,3 +1,4 @@
+import { decodePcm } from "./pcm.js";
 import { PARAMS, SOUND_TYPES, PRESETS, GROUPS, LABELS, formatSetting, defaultSettings } from "./settings.js";
 import { interpret, INTERPRETER_VERSION } from "./interpret.js";
 import { SR, lufs } from "./engine.js";
@@ -178,7 +179,15 @@ function background() {
   }, 250);
 }
 async function decode(file) {
-  let buf = await audioCtx().decodeAudioData(await file.arrayBuffer());
+  const bytes = await file.arrayBuffer();
+  let buf;
+  try { buf = await audioCtx().decodeAudioData(bytes.slice(0)); }
+  catch (err) {
+    // Chrome/Edge can't read AIFF (GarageBand's "Uncompressed (AIFF)"); read WAV/AIFF ourselves
+    const pcm = decodePcm(bytes);
+    buf = new AudioBuffer({ length: pcm.channels[0].length, numberOfChannels: pcm.channels.length, sampleRate: pcm.sampleRate });
+    pcm.channels.forEach((d, c) => buf.copyToChannel(d, c));
+  }
   if (buf.sampleRate !== SR) {
     // iPads and most phones run audio at 48 kHz; the engine works at 44.1 kHz
     const off = new OfflineAudioContext(buf.numberOfChannels, Math.ceil(buf.duration * SR), SR);
@@ -384,8 +393,12 @@ $("prompt").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preve
 $("add").onclick = () => $("file").click();
 $("file").onchange = async (e) => {
   for (const f of e.target.files) {
+    if (/\.band$/i.test(f.name) || f.size === 0) {
+      alert(`${f.name} is a GarageBand project, not audio. In GarageBand: mute the other tracks, then Share → Song → Uncompressed (WAV) → Save to Files, and add that file here.`);
+      continue;
+    }
     try { addLayer(f.name, guessType(f.name), await decode(f)); }
-    catch { alert(`Couldn't read ${f.name}. Try WAV or MP3.`); }
+    catch { alert(`Couldn't read ${f.name}. Use WAV, AIFF, MP3 or M4A (AAC). From GarageBand: Share → Song → Uncompressed (WAV).`); }
   }
   e.target.value = "";
 };

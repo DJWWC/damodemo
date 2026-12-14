@@ -14,9 +14,11 @@ Site: **https://djwwc.github.io/damodemo/**
 
 ## 1. Make the test recordings
 
-Record on the iPad (Voice Memos or GarageBand) and save to the Files app.
-Use a metronome or click at about **90 BPM**, and leave **1–2 seconds of
-silence** at the start of each take.
+Record on the iPad in **one GarageBand song** at about **90 BPM** with the
+metronome on, leaving **1–2 seconds of silence** before the first note.
+Then export each part on its own: mute the other tracks → My Songs → select
+the song → **Share → Song → Uncompressed (WAV) → Save to Files**, named after
+the part. (Test 2.11 checks an AIFF and a Voice Memos file too.)
 
 | # | Recording | Why |
 |---|---|---|
@@ -26,8 +28,8 @@ silence** at the start of each take.
 | R4 | **Noisy vocal:** a short vocal with a fan, fridge or open window in the background | Noise clean-up |
 | R5 | *(optional)* **Bass or second guitar** over R1 | Three-layer mix, the "make room for bass" step |
 
-Tip: start every take at the same moment (e.g. count in from the click), so
-the layers line up when loaded.
+Because every GarageBand export starts at bar 1, the layers line up when
+loaded.
 
 ---
 
@@ -44,6 +46,9 @@ the layers line up when loaded.
 | 2.7 | Mixer: **M** on the vocal, then **S** on the guitar, then clear both | Mute and solo work instantly | | |
 | 2.8 | **▶ Play this layer** on the vocal card | Only the vocal plays | | |
 | 2.9 | Do the layers line up in time? | Guitar and vocal sound together, not offset | | |
+| 2.10a | In GarageBand, export R1 again as **Uncompressed (AIFF)** and add it | Loads like the WAV version | | |
+| 2.10b | Add a Voice Memos recording (M4A) | Loads as a layer | | |
+| 2.10c | In **+ Add audio files**, are all the exported WAV files selectable (not greyed out)? | Yes | | |
 | 2.10 | Tap **make timing master** on the vocal, then back on the guitar | The "timing master" label moves and polished layers show *Changed: re-polish*. With the vocal as master the tempo may be wrong (expected), so switch back to the guitar | | |
 
 ---

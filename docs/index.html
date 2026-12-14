@@ -200,8 +200,13 @@
       <li><b>Record your takes.</b> One instrument or vocal per recording, all at the same tempo (a click track helps), all starting from the same moment.
         <ul><li>Leave about a second of silence at the start of each take, so the noise clean-up can learn your room.</li>
         <li>Tune your guitar first: tuning correction is for vocals only, and isn't in this browser version yet.</li>
-        <li>On iPad: record in Voice Memos or GarageBand, then save or share the files to the Files app.</li></ul></li>
-      <li><b>Add your layers</b> (section 1). Tap <i>+ Add audio files</i>, or <i>Load demo takes</i> to try it first.
+        <li><b>Best on iPad: GarageBand.</b> Record every part in <i>one</i> GarageBand song (metronome on, headphones for overdubs). Then export each part on its own:
+          <ol><li>Mute all the other tracks (turn off any effects on the track you're exporting, so DamoDemo gets it raw).</li>
+          <li>Go to My Songs, select the song → <i>Share</i> → <i>Song</i> → <i>Uncompressed (WAV)</i> → <i>Share</i> → <i>Save to Files</i>. Name it after the part (e.g. <i>guitar</i>, <i>vocal</i>).</li>
+          <li>Repeat for each part.</li></ol>
+          Every export starts at the beginning of the song, so the parts line up here automatically. The metronome isn't included.</li>
+        <li>Also fine: WAV, AIFF, MP3 or M4A from any app or computer (Voice Memos, Logic, Audacity…). A GarageBand project (<i>.band</i>) can't be opened: export it as above.</li></ul></li>
+      <li><b>Add your layers</b> (section 1). Tap <i>+ Add audio files</i> and pick the files from Files (you can select several at once), or <i>Load demo takes</i> to try it first. Names containing vocal, guitar, bass, drums or keys pick the layer type automatically.
         <ul><li>Check each layer's type (vocal, acoustic guitar…). It decides how the layer is polished.</li>
         <li>One layer is the <i>timing master</i>: its tempo sets the beat grid for timing correction and snapping. It starts as the first layer you add. Tap <i>make timing master</i> on another layer to switch (polished layers then need re-polishing). Choose your best-timed rhythm part (strummed guitar, drums, bass). Vocals don't give a clear beat.</li></ul></li>
       <li><b>Listen.</b> Press <i>▶ Play</i> in the bar at the top (it stays there as you scroll). Use the mixer's <b>M</b> (mute) and <b>S</b> (solo), or <i>▶ Play this layer</i> on a card.</li>
@@ -246,7 +251,7 @@
     <h2><span class="step">1</span> Layers</h2>
     <p class="hint">One instrument or vocal per file, all recorded to the same tempo and starting at the same moment. Start each take with about a second of silence so the noise clean-up can learn your room. One layer is the <i>timing master</i>: its tempo sets the beat grid. It starts as the first layer you add; tap <i>make timing master</i> on any layer to switch. Use a rhythm part (strummed guitar, drums, bass), not a vocal.</p>
     <div class="row">
-      <label class="row"><input id="file" type="file" accept="audio/*" multiple hidden><button id="add">+ Add audio files</button></label>
+      <label class="row"><input id="file" type="file" accept="audio/*,.wav,.wave,.aif,.aiff,.aifc,.mp3,.m4a,.aac,.caf,.flac" multiple hidden><button id="add">+ Add audio files</button></label>
       <button id="demo">Load demo takes</button>
       <span class="hint" style="margin:0">WAV, MP3, M4A, FLAC</span>
     </div>

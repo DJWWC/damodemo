@@ -2,20 +2,21 @@
 
 > ## ▶ START HERE (next session)
 >
-> **Status at 24 Nov 2026 (commit after `829122d`):** browser app live at
+> **Status at 14 Dec 2026:** browser app live at
 > https://djwwc.github.io/damodemo/ (GitHub Pages from `main` / `/docs`).
 > Built: per-layer polish, plain-English interpreter v2, Arrange timeline
 > (split / cut / copy / paste / duplicate / move, undo, snapping, iPad
-> gestures), live mixer, final render, WAV / AIFF / MP3 / ZIP downloads,
-> note and chord detection with MIDI export, Audio Adjustments panel,
-> How to use side panel. Waiting on real-iPad testing (`TESTING.md`).
+> gestures), live mixer, final render, WAV / AIFF / MP3 / ZIP downloads
+> (iPad Save / Share panel), note and chord detection with MIDI export,
+> Audio Adjustments panel, How to use side panel, WAV/AIFF/MP3/M4A import
+> with a GarageBand workflow. Waiting on real-iPad testing (`TESTING.md`).
 >
-> **Next task: built-in recorder.** Spec below under
-> "Next: built-in recorder". Then: Auto-polish, the Claude API upgrade,
-> and browser vocal tuning.
+> **No task is queued.** The built-in recorder is on hold: users record in
+> GarageBand. Parked ideas: Auto-polish, the Claude API upgrade, browser
+> vocal tuning, the recorder (spec below).
 >
-> **To resume in a new Claude session:** "Connect the DJWWC/damodemo repo
-> and build the recorder described in DEVELOPMENT.md (START HERE)."
+> To resume, say: "Connect the DJWWC/damodemo repo and read DEVELOPMENT.md
+> (START HERE)", then say what to work on.
 
 Working notes on where the project is going. User-facing instructions are in
 `README.md`.
@@ -134,7 +135,16 @@ Save to Files) plus a Download link whose URL is kept until the panel is
 closed; desktop keeps direct downloads with URLs kept for 5 minutes.
 **Still to confirm on a real iPad** (TESTING.md 5.5 / 5.5a).
 
-## Next: built-in recorder (not built yet, next task)
+### Decision (14 Dec 2026): record in GarageBand for now
+
+The built-in recorder is on hold. Users record in GarageBand (one song, one
+export per part with the other tracks muted, Share → Song → Uncompressed WAV)
+and add the files. Exports start at bar 1, so they line up. `pcm.js` reads
+WAV (PCM 8–32-bit, float, extensible) and AIFF/AIFC (NONE/twos/sowt/fl32/fl64)
+when `decodeAudioData` fails (Chrome/Edge can't decode AIFF). `.band`
+projects get an explanatory message.
+
+## Later: built-in recorder (on hold, see decision above)
 
 Record straight into a new layer in the browser (iPad Safari first).
 
