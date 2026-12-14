@@ -114,6 +114,11 @@ All files are 44.1 kHz.
 | Mixer | **⬇ All layers (ZIP)**: every layer, as chosen in the mixer |
 | Final mix | **⬇ Final mix** (stereo), **⬇ Final mix + all layers (ZIP)**, processing log |
 
+**On iPad/iPhone** a *File ready* panel appears instead of an automatic
+download: **Save / Share…** opens the share sheet (**Save to Files**), with
+**Download** as a fallback. Safari's script-started downloads are unreliable
+on iOS and can arrive empty, so the app no longer relies on them.
+
 Every layer file is mono, **starts at 0:00 and runs the full song length**, so
 the files line up when dropped into Logic, Pro Tools, Ableton, Cubase or
 GarageBand. Layer files are dry: mixer volume and pan only apply to the final

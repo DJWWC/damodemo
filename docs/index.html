@@ -174,6 +174,13 @@
   .howto-panel .tips { margin-top: 12px; padding: 10px 12px; background: var(--soft); border-radius: 8px; font-size: 13px; }
   .howto-panel .tips ul { color: var(--ink); }
   .howto-panel a { color: var(--accent); }
+
+  /* iPad save panel */
+  .save-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; justify-content: center; padding: 12px; }
+  .save-panel[hidden] { display: none; }
+  .save-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 -6px 24px rgba(0,0,0,.18); padding: 14px 18px; width: min(520px, 100%); }
+  .save-name { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+  a.btn { display: inline-flex; align-items: center; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; text-decoration: none; min-height: 44px; }
 </style>
 </head>
 <body>
@@ -214,7 +221,7 @@
         <ul><li>Each layer card: <i>⬇ Arranged</i>, <i>⬇ Polished</i> and <i>⬇ MIDI</i> (detected notes).</li>
         <li>Mixer: <i>⬇ All layers (ZIP)</i> and <i>⬇ MIDI (all layers)</i>. Final mix: <i>⬇ Final mix</i>, or <i>⬇ Final mix + all layers (ZIP)</i>.</li>
         <li>Layer files all start at 0:00 and run the full song length, so they line up when dropped into GarageBand, Logic, Pro Tools or any other DAW.</li>
-        <li>On iPad, downloads go to Files → Downloads. Tap a ZIP to unzip it.</li></ul></li>
+        <li>On iPad, a <i>File ready</i> panel appears: tap <i>Save / Share…</i> then <i>Save to Files</i> (or <i>Download</i>, which goes to Files → Downloads). Tap a ZIP in Files to unzip it.</li></ul></li>
     </ol>
     <div class="tips"><b>Good to know</b>
       <ul>
@@ -304,6 +311,19 @@
     Prototype · prompt interpreter v<span id="ver"></span>. Vocal tuning isn't in the browser version yet. Source: <a href="https://github.com/DJWWC/damodemo">github.com/DJWWC/damodemo</a>. MP3 encoding uses <a href="https://lame.sourceforge.io" target="_blank" rel="noopener">LAME</a> (lamejs, LGPL). Note detection uses Spotify's <a href="https://github.com/spotify/basic-pitch-ts" target="_blank" rel="noopener">Basic Pitch</a> (Apache-2.0).
   </footer>
 </main>
+
+  <div class="save-panel" id="save-panel" hidden role="dialog" aria-label="Save file">
+    <div class="save-box">
+      <b>File ready</b>
+      <div id="save-name" class="save-name"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="save-share">Save / Share…</button>
+        <a class="btn" id="save-download">⬇ Download</a>
+        <button id="save-close">Close</button>
+      </div>
+      <div id="save-note" class="hint" style="margin:8px 0 0"></div>
+    </div>
+  </div>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -622,13 +622,41 @@ function showFinal() {
   fb("⬇ Processing log", () => download(JSON.stringify(log, null, 2), "damodemo_processing_log.json"));
   drawWave(f.stereo[0]);
 }
+// iPad / iPhone: Safari breaks script-started downloads (files can arrive empty if the in-memory
+// file is released too early, and newer iPadOS keeps them in a temporary area). So on iOS the
+// file is offered in a small panel: Save / Share... opens the share sheet (Save to Files),
+// with a plain download link as fallback. The file stays in memory until the panel is closed.
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const MIME = { json: "application/json", txt: "text/plain", zip: "application/zip", wav: "audio/wav", aif: "audio/aiff", mp3: "audio/mpeg", mid: "audio/midi" };
+let saveUrl = null;
 function download(data, file) {
-  const ext = file.split(".").pop(), types = { json: "application/json", txt: "text/plain", zip: "application/zip", wav: "audio/wav", aif: "audio/aiff", mp3: "audio/mpeg" };
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([data], { type: types[ext] || "application/octet-stream" }));
-  a.download = file; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 20000);
+  const ext = file.split(".").pop(), type = MIME[ext] || "application/octet-stream";
+  const blob = new Blob([data], { type });
+  if (IS_IOS) { offerSave(blob, file, type); return; }
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = file; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000);   // keep it well beyond any save prompt
 }
+function offerSave(blob, file, type) {
+  if (saveUrl) URL.revokeObjectURL(saveUrl);
+  saveUrl = URL.createObjectURL(blob);
+  const f = new File([blob], file, { type });
+  const canShare = !!(navigator.canShare && navigator.canShare({ files: [f] }));
+  $("save-name").textContent = `${file} (${(blob.size / 1048576).toFixed(1)} MB)`;
+  $("save-share").hidden = !canShare;
+  $("save-share").onclick = async () => {
+    try { await navigator.share({ files: [f], title: file }); $("save-note").textContent = "Saved or shared."; }
+    catch (err) { if (err.name !== "AbortError") $("save-note").textContent = `Sharing didn't work (${err.message}). Try Download instead.`; }
+  };
+  const link = $("save-download");
+  link.href = saveUrl; link.download = file;
+  $("save-note").textContent = canShare ? "Tap Save / Share…, then “Save to Files”." : "Tap Download, then confirm. It goes to Files → Downloads.";
+  $("save-panel").hidden = false;
+}
+$("save-close").onclick = () => {
+  $("save-panel").hidden = true;
+  if (saveUrl) { const u = saveUrl; saveUrl = null; setTimeout(() => URL.revokeObjectURL(u), 60000); }
+};
 
 // ------------------------------------------------------------------ exports (any stage, any format)
 const songSamples = () => Math.max(0, ...state.layers.map((l) => l.raw.length));

@@ -122,6 +122,18 @@ descriptors), never audio.
 3. **Then:** Claude as the fallback for anything the interpreter doesn't
    understand (Level 1 below). This needs an API key. Costs are below.
 
+### Known issue fixed (14 Dec 2026): blank WAV on iPad
+
+A tester's saved WAV was blank. All exports verified with sound in Chrome
+(arranged / polished / final / ZIP, WAV 16/24 and MP3, from 48 kHz takes), so
+the cause was iOS Safari's handling of script-started blob downloads: the
+object URL was revoked after 20 s (WebKit bug 211234: revoking breaks iOS
+downloads), and iOS 18.5+ stores generated downloads temporarily. Fix: on
+iOS a *File ready* panel offers Save / Share… (Web Share API with files →
+Save to Files) plus a Download link whose URL is kept until the panel is
+closed; desktop keeps direct downloads with URLs kept for 5 minutes.
+**Still to confirm on a real iPad** (TESTING.md 5.5 / 5.5a).
+
 ## Next: built-in recorder (not built yet, next task)
 
 Record straight into a new layer in the browser (iPad Safari first).
